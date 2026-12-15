@@ -52,7 +52,7 @@ const manifest = Object.assign(
 
 fs.mkdirSync(outputDir, {recursive: true});
 for (const file of fs.readdirSync('./extension')) {
-  fs.copyFileSync(path.join('./extension', file), path.join(outputDir, file));
+  fs.cpSync(path.join('./extension', file), path.join(outputDir, file), {recursive: true});
 }
 
 // Remove legacy bootstrap if an older build left it behind.

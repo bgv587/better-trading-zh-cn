@@ -8,8 +8,9 @@
     "test": "tests"
   },
   "manifest": {
-    "name": "Better PathOfExile Trading - Community Fork",
-    "description": "Bookmarks, history, pinned trades, and one-click mod filters for the Path of Exile trade site."
+    "name": "__MSG_extensionName__",
+    "description": "__MSG_extensionDescription__",
+    "default_locale": "en"
   },
   "repository": "https://github.com/Pacoaldev/better-trading",
   "engine-strict": true,

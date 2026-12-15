@@ -1,4 +1,19 @@
 // Runs in the page MAIN world to access PoE trade's internal Vue app (window.app).
+var btModFilteringIsChinese = (function() {
+  try {
+    var languages = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) || [];
+    return languages.some(function(language) {
+      return /^zh\b/i.test(language || '');
+    });
+  } catch (_error) {
+    return false;
+  }
+})();
+
+var btModFilteringText = function(english, chinese) {
+  return btModFilteringIsChinese ? chinese : english;
+};
+
 var btModFilteringPure = (function() {
   var SEARCH_SEGMENT = '/search/';
 
@@ -304,8 +319,12 @@ if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
     var buttonsTemplate = function() {
       return h(
         '<span class="bt-mod-filter-btns">' +
-          '<span class="bt-mod-filter-btn add" data-action="bt-add-filter" title="Add this mod to your search filters">+</span>' +
-          '<span class="bt-mod-filter-btn rm" data-action="bt-rmv-filter" title="Exclude this mod from your search results">-</span>' +
+          '<span class="bt-mod-filter-btn add" data-action="bt-add-filter" title="' +
+            btModFilteringText('Add this mod to your search filters', '将该词缀添加到搜索筛选') +
+            '">+</span>' +
+          '<span class="bt-mod-filter-btn rm" data-action="bt-rmv-filter" title="' +
+            btModFilteringText('Exclude this mod from your search results', '将该词缀从搜索结果中排除') +
+            '">-</span>' +
         '</span>'
       );
     };
@@ -696,10 +715,14 @@ if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
     };
 
     var toastMessageFor = function(action) {
-      if (action === 'add') return 'Stat added to your search.';
-      if (action === 'exclude') return 'Stat excluded from your search.';
-      if (action === 'remove') return 'Stat filter removed.';
+      if (action === 'add') return btModFilteringText('Stat added to your search.', '已将词缀添加到搜索。');
+      if (action === 'exclude') return btModFilteringText('Stat excluded from your search.', '已将词缀从搜索中排除。');
+      if (action === 'remove') return btModFilteringText('Stat filter removed.', '已移除词缀筛选。');
       return '';
+    };
+
+    var updateFiltersFailedMessage = function() {
+      return btModFilteringText('Could not update search filters.', '更新搜索筛选失败。');
     };
 
     var applyViaUrlState = function(statHash, action) {
@@ -748,7 +771,7 @@ if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
     var applyViaVue = function(statHash, action, isAnd, vueElement) {
       if (action === 'remove') {
         if (!removeViaVue(statHash)) {
-          showToast('Could not update search filters.', true);
+          showToast(updateFiltersFailedMessage(), true);
           return;
         }
       } else {
@@ -768,7 +791,7 @@ if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
         }
 
         if (!applied) {
-          showToast('Could not update search filters.', true);
+          showToast(updateFiltersFailedMessage(), true);
           return;
         }
       }
@@ -788,7 +811,7 @@ if (typeof module !== 'undefined' && typeof module.exports !== 'undefined') {
       var statHash = modElement && modElement.dataset ? modElement.dataset.hash : '';
 
       if (!statHash) {
-        showToast('Could not update search filters.', true);
+        showToast(updateFiltersFailedMessage(), true);
         return;
       }
 

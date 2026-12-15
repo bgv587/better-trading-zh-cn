@@ -1,0 +1,83 @@
+name: Sync upstream
+
+on:
+  schedule:
+    # Run daily at 03:15 UTC (11:15 Beijing time)
+    - cron: '15 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Merge upstream master
+        id: merge
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/Pacoaldev/better-trading.git
+          git fetch upstream master
+
+          echo "Incoming commits:"
+          git log --oneline HEAD..upstream/master
+
+          if git merge --no-edit upstream/master; then
+            git push origin HEAD:master
+            echo "status=pushed" >> "$GITHUB_OUTPUT"
+          else
+            git log --oneline HEAD..upstream/master > /tmp/upstream-conflict-log.txt
+            git merge --abort
+            echo "status=conflict" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report sync conflict
+        if: steps.merge.outputs.status == 'conflict'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "Upstream sync conflict in:title" --json number --jq 'length')
+          if [ "$existing" != "0" ]; then
+            echo "An open sync conflict issue already exists."
+            exit 0
+          fi
+
+          {
+            echo "The scheduled upstream sync did not merge automatically."
+            echo
+            echo "Upstream repository: https://github.com/Pacoaldev/better-trading"
+            echo
+            echo "Incoming commits:"
+            echo '```'
+            cat /tmp/upstream-conflict-log.txt
+            echo '```'
+            echo
+            echo "Resolve locally:"
+            echo '```bash'
+            echo "git fetch upstream"
+            echo "git merge upstream/master"
+            echo "# resolve conflicts, keep zh-cn translations working"
+            echo "git commit"
+            echo "git push origin master"
+            echo '```'
+          } > /tmp/sync-issue-body.md
+
+          gh issue create \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Upstream sync conflict $(date -u +%Y-%m-%d)" \
+            --body-file /tmp/sync-issue-body.md

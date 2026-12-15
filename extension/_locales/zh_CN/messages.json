@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "Better Trading - 流放之路交易增强（社区分支）",
+    "description": "The name of the extension."
+  },
+  "extensionDescription": {
+    "message": "为流放之路交易网站提供书签、历史记录、固定交易和一键词缀筛选功能。",
+    "description": "The description of the extension."
+  }
+}

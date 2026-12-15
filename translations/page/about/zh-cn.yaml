@@ -1,0 +1,16 @@
+page:
+  about:
+    disclaimer: 本扩展为玩家自制，与 Grinding Gear Games 没有任何关联。
+    enhancers:
+      title: 已启用的物品结果增强功能
+      equivalent-pricings: 等价价格换算（由 poe.ninja 提供）
+      highlight-stat-filters: 高亮已搜索的词缀
+      maximum-sockets: 提示达不到 6 插槽的护甲
+      regroup-similars: 合并相似结果
+    github:
+      title: 在 GitHub 上
+      description: 欢迎参与贡献、反馈问题，或只是浏览源码。
+      button: 在 GitHub 上查看
+    credits:
+      title: 致谢
+      description: Better Trading 最初由 <strong>InfaMc</strong>（<a href="https://github.com/pboutin">@pboutin</a>）创建，之后由 <strong>brosmike</strong>（<a href="https://github.com/dbjorge">@dbjorge</a>）维护。本分支由 <a href="https://github.com/Pacoaldev">@Pacoaldev</a> 维护。

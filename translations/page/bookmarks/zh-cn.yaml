@@ -1,0 +1,71 @@
+page:
+  bookmarks:
+    create-folder: 新建文件夹
+    import-folder: 导入文件夹
+    collapse-all: 折叠所有文件夹
+    show-archived-folders: 显示归档
+    show-unarchived-folders: 返回活动文件夹
+    folders-warning: 文件夹过多会拖慢网站。<br>请使用导出功能备份不需要的文件夹，然后将其删除。
+    delete-folder-success-flash: '文件夹“{title}”已删除。'
+    update-folder-success-flash: '文件夹“{title}”已更新。'
+    create-folder-success-flash: '文件夹“{title}”已创建。'
+    import-folder-success-flash: '文件夹“{title}”已导入。'
+    backup:
+      title: 备份工具
+      generate-button: 保存文件
+      restore-button: 从文件恢复
+      restore-error-flash: 备份恢复失败。
+    folder:
+      edit-folder: 编辑
+      delete-folder: 删除
+      archive-folder: 归档
+      restore-folder: 恢复
+      export-folder: 导出/分享
+      open-live-trade: 实时搜索
+      create-trade: 保存当前交易
+      copy-trade-to-clipboard: 复制链接到剪贴板
+      copy-trade-to-clipboard-success-flash: '“{title}”的交易链接已复制到剪贴板。'
+      edit-trade: 编辑
+      delete-trade: 删除
+      update-trade-location: 保存当前交易
+      complete-trade: 标记为完成
+      uncomplete-trade: 取消完成标记
+      delete-trade-success-flash: '交易“{title}”已删除。'
+      update-trade-success-flash: '交易“{title}”已更新。'
+      create-trade-success-flash: '交易“{title}”已创建。'
+      persist-trade-location-success-flash: '“{title}”的交易位置已更新。'
+      trade-deletion:
+        modal-title: 确认删除
+        confirmation: '确定删除书签 <strong>{name}</strong> 吗？'
+        delete: 删除
+        cancel: 取消
+      folder-deletion:
+        modal-title: 确认删除
+        confirmation: '确定删除书签文件夹 <strong>{name}</strong> {tradesCount, plural, =0 {} =1 {及其 <strong>1 个书签</strong> } other {及其 <strong># 个书签</strong> }}吗？'
+        delete: 删除
+        cancel: 取消
+      folder-export:
+        modal-title: 导出书签文件夹
+        preview-url: 预览页面
+        preview-url-button: 在新标签页中打开
+        export-code: 导出代码
+        export-code-helper: 此代码可用于恢复文件夹，适用于备份和分享。
+        embed-code: 嵌入代码片段
+        embed-code-helper: 可将该文件夹预览嵌入网站的代码片段。
+        close: 关闭
+      trade-edition:
+        modal-title: 收藏交易
+        title-label: 标题
+        save: 保存
+    folder-edition:
+      modal-title: 收藏文件夹
+      title-label: 标题
+      icon-label: 图标
+      save: 保存
+    folder-import:
+      modal-title: 导入书签文件夹
+      import-code:
+        label: 导入代码
+      preview: '{name} {tradesCount, plural, =0 {} =1 {(1 个书签)} other {(# 个书签)}}'
+      invalid-code: 输入的代码似乎无效，请尝试其他代码。
+      save: 保存

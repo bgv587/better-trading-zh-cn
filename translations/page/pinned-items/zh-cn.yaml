@@ -1,0 +1,7 @@
+page:
+  pinned-items:
+    warning: 只要物品仍在当前结果中，它们就会保持固定状态。更改搜索或刷新结果会重置固定状态。
+    clear: 清除固定物品
+    empty: 点击物品“私聊”按钮旁边的“固定”按钮，即可将物品固定在这里。
+    unpin-item: 取消固定
+    scroll-to-item: 滚动到物品结果

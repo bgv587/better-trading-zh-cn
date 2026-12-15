@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "Better PathOfExile Trading - Community Fork",
+    "description": "The name of the extension."
+  },
+  "extensionDescription": {
+    "message": "Bookmarks, history, pinned trades, and one-click mod filters for the Path of Exile trade site.",
+    "description": "The description of the extension."
+  }
+}

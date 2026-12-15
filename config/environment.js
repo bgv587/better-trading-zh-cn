@@ -5,6 +5,21 @@
 const npmPackage = require('../package.json');
 const fs = require('fs');
 
+function buildChangelog(slug) {
+  const localizedMarkdown = {};
+  const localizedPath = `./changelogs/${slug}.zh-cn.md`;
+
+  if (fs.existsSync(localizedPath)) {
+    localizedMarkdown['zh-cn'] = fs.readFileSync(localizedPath, 'utf-8');
+  }
+
+  return {
+    markdown: fs.readFileSync(`./changelogs/${slug}.md`, 'utf-8'),
+    localizedMarkdown,
+    slug,
+  };
+}
+
 // eslint-disable-next-line complexity
 module.exports = function (environment) {
   const ENV = {
@@ -25,12 +40,7 @@ module.exports = function (environment) {
 
   ENV.APP = {
     version: npmPackage.version,
-    changelog: npmPackage.changelog
-      ? {
-          markdown: fs.readFileSync(`./changelogs/${npmPackage.changelog}.md`, 'utf-8'),
-          slug: npmPackage.changelog,
-        }
-      : null,
+    changelog: npmPackage.changelog ? buildChangelog(npmPackage.changelog) : null,
     imageResourcePrefix: environment === 'development' ? 'ember-build/assets/images' : 'assets/images',
     discordUrl: 'http://discord.exile.center',
     tftDiscordUrl: 'https://discord.gg/tftrove',

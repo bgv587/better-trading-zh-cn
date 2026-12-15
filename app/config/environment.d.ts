@@ -18,6 +18,7 @@ declare const config: {
     version: string;
     changelog: {
       markdown: string;
+      localizedMarkdown: Record<string, string>;
       slug: string;
     } | null;
     imageResourcePrefix: string;
