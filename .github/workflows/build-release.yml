@@ -1,0 +1,82 @@
+name: Build and Release Zip
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Build extension
+        shell: bash
+        env:
+          TARGET_BROWSER: chrome
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node -e "const fs=require('fs');const p='node_modules/ember-cli-test-loader/node_modules/workerpool/lib/WorkerHandler.js';let s=fs.readFileSync(p,'utf8');s=s.replace('me.requestQueue.forEach(me.worker.send.bind(me.worker));','me.requestQueue.forEach(function(request) { me.worker.send(request); });');fs.writeFileSync(p,s);"
+          node --openssl-legacy-provider ./scripts/ember-node-compat.js build --environment production --output-path ./dist/ember-build
+          rm -rf ./dist/staged
+          mkdir -p ./dist/staged/assets
+          cp -R ./dist/ember-build/assets/better-trading.js \
+            ./dist/ember-build/assets/better-trading.css \
+            ./dist/ember-build/assets/vendor.js \
+            ./dist/ember-build/assets/vendor.css \
+            ./dist/ember-build/assets/images \
+            ./dist/staged/assets/
+          node ./scripts/scaffold-extension.js production
+          mkdir -p ./dist-packages
+          (cd ./dist/staged && zip -r ../../dist-packages/better-trading-zh-cn.zip .)
+          ls -lh ./dist-packages/better-trading-zh-cn.zip
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: better-trading-zh-cn
+          path: dist-packages/better-trading-zh-cn.zip
+
+      - name: Update GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          tag="v${version}-zh-cn"
+          asset="dist-packages/better-trading-zh-cn.zip"
+
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Updating existing release ${tag}"
+            gh release upload "$tag" "$asset" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            echo "Creating release ${tag}"
+            {
+              echo "Better Trading 简体中文汉化版 v${version}"
+              echo
+              echo "- 基于 Pacoaldev/better-trading"
+              echo "- 中文浏览器自动显示简体中文，英文浏览器保持英文"
+              echo
+              echo "安装方法："
+              echo "1. 下载 better-trading-zh-cn.zip 并解压"
+              echo "2. 打开 chrome://extensions 或 edge://extensions"
+              echo "3. 打开「开发者模式」"
+              echo "4. 点击「加载已解压的扩展程序」，选择解压后的目录"
+              echo "5. 打开 https://www.pathofexile.com/trade 或 https://pathofexile2.com/trade"
+            } > /tmp/release-notes.md
+            gh release create "$tag" "$asset" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "Better Trading 汉化版 v${version}" \
+              --notes-file /tmp/release-notes.md
+          fi

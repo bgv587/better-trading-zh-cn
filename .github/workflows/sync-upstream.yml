@@ -17,6 +17,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    outputs:
+      pushed: ${{ steps.merge.outputs.pushed }}
     steps:
       - name: Checkout fork
         uses: actions/checkout@v4
@@ -36,12 +38,23 @@ jobs:
           echo "Incoming commits:"
           git log --oneline HEAD..upstream/master
 
+          before_sha=$(git rev-parse HEAD)
+
           if git merge --no-edit upstream/master; then
-            git push origin HEAD:master
-            echo "status=pushed" >> "$GITHUB_OUTPUT"
+            after_sha=$(git rev-parse HEAD)
+            if [ "$before_sha" != "$after_sha" ]; then
+              git push origin HEAD:master
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              echo "status=pushed" >> "$GITHUB_OUTPUT"
+            else
+              echo "Already up to date."
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+              echo "status=up-to-date" >> "$GITHUB_OUTPUT"
+            fi
           else
             git log --oneline HEAD..upstream/master > /tmp/upstream-conflict-log.txt
             git merge --abort
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
             echo "status=conflict" >> "$GITHUB_OUTPUT"
           fi
 
@@ -81,3 +94,9 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --title "Upstream sync conflict $(date -u +%Y-%m-%d)" \
             --body-file /tmp/sync-issue-body.md
+
+  build-release:
+    needs: sync
+    if: needs.sync.outputs.pushed == 'true'
+    uses: ./.github/workflows/build-release.yml
+    secrets: inherit
