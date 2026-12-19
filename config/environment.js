@@ -85,6 +85,8 @@ module.exports = function (environment) {
         'thumbtack',
         'archive',
         'undo',
+        'sync-alt',
+        'cog',
       ],
       'free-brands-svg-icons': ['github', 'discord'],
     },

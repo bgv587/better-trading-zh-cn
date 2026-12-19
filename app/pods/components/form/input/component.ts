@@ -6,6 +6,8 @@ interface Args {
   label: string;
   value: string;
   autofocus?: boolean;
+  helper?: string;
+  type?: 'text' | 'password';
   onChange: (value: string) => void;
 }
 

@@ -33,7 +33,14 @@ const manifest = Object.assign(
       service_worker: 'background.js',
     },
     permissions: ['storage', 'scripting'],
-    host_permissions: ['*://poe.ninja/*', '*://www.pathofexile.com/*', '*://pathofexile.com/*', '*://pathofexile2.com/*'],
+    host_permissions: [
+      '*://poe.ninja/*',
+      '*://www.pathofexile.com/*',
+      '*://pathofexile.com/*',
+      '*://pathofexile2.com/*',
+      'http://*/*',
+      'https://*/*',
+    ],
     web_accessible_resources: [
       {
         resources: ['mod-filtering.js', assetsPathFor('images/*')],

@@ -69,3 +69,52 @@ page:
       preview: '{name} {tradesCount, plural, =0 {} =1 {(1 bookmark)} other {(# bookmarks)}}'
       invalid-code: The entered code seems invalid, try another one.
       save: Save
+    webdav:
+      title: WebDAV sync
+      settings: Settings
+      sync-now: Sync now
+      syncing: Syncing...
+      not-configured: Not configured
+      disabled: Off
+      status-error: Last sync failed
+      status-synced: 'Last sync: {time}'
+      status-never: Never synced
+      modal-title: WebDAV sync settings
+      enabled-label: Enable WebDAV sync
+      url-label: WebDAV address
+      url-helper: 'WebDAV folder address, e.g. https://dav.jianguoyun.com/dav/'
+      username-label: Username
+      password-label: Password
+      remote-path-label: Remote path
+      remote-path-helper: 'Path relative to the address. Default: better-trading/bookmarks.better-trading-backup'
+      passphrase-label: Encryption passphrase
+      passphrase-helper: 'The remote file is encrypted with this passphrase. Use the same passphrase on every device.'
+      auto-sync-label: Auto sync
+      auto-sync-off: Off (manual only)
+      auto-sync-3: Every 3 minutes
+      auto-sync-15: Every 15 minutes
+      auto-sync-30: Every 30 minutes
+      auto-sync-60: Every 60 minutes
+      validation-url: Enter a valid http(s) WebDAV address.
+      validation-passphrase: Enter an encryption passphrase.
+      connection-ok: Connection successful; no remote file yet.
+      connection-ok-existing: Connection successful; remote file found.
+      backup-available: A local backup was kept before overwriting local bookmarks.
+      backup-download: Download local backup
+      test-connection: Test connection
+      save: Save
+      cancel: Cancel
+      save-success: WebDAV sync settings saved.
+      sync-success-uploaded: Bookmarks uploaded to WebDAV.
+      sync-success-downloaded: Bookmarks downloaded from WebDAV.
+      sync-success-up-to-date: Bookmarks are already up to date.
+      sync-error-disabled: WebDAV sync is turned off.
+      sync-error-config: Complete the WebDAV settings first.
+      sync-error-busy: A sync is already running.
+      sync-error-auth: WebDAV username or password was rejected.
+      sync-error-network: Could not reach the WebDAV server.
+      sync-error-http: 'WebDAV server returned HTTP {status}.'
+      sync-error-decrypt: Wrong passphrase or remote file is corrupted.
+      sync-error-format: Remote file is not a Better Trading backup.
+      sync-error-folder: WebDAV folder could not be created or is missing.
+      sync-error-unknown: WebDAV sync failed.

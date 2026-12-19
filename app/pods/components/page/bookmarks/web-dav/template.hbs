@@ -1,0 +1,132 @@
+<div local-class="webdav">
+  <div local-class="info">
+    <div local-class="title">
+      {{t "page.bookmarks.webdav.title"}}
+    </div>
+    <div local-class="status">
+      {{this.statusText}}
+    </div>
+  </div>
+
+  <Button
+    type="button"
+    local-class="action"
+    @theme="blue"
+    @icon="sync-alt"
+    @label={{this.syncButtonLabel}}
+    @onClick={{perform this.syncTask}}
+    disabled={{this.isSyncDisabled}}
+  />
+
+  <Button
+    type="button"
+    local-class="action"
+    @theme="blue"
+    @icon="cog"
+    @label={{t "page.bookmarks.webdav.settings"}}
+    @onClick={{this.openSettings}}
+  />
+</div>
+
+{{#if this.isSettingsOpen}}
+  <Modal @title={{t "page.bookmarks.webdav.modal-title"}} @onClose={{this.closeSettings}}>
+    <div local-class="settings">
+      <Form::Checkbox
+        @value={{this.draft.enabled}}
+        @label={{t "page.bookmarks.webdav.enabled-label"}}
+        @onChange={{fn this.updateField "enabled"}}
+      />
+
+      <Form::Input
+        @label={{t "page.bookmarks.webdav.url-label"}}
+        @helper={{t "page.bookmarks.webdav.url-helper"}}
+        @value={{this.draft.url}}
+        @onChange={{fn this.updateField "url"}}
+      />
+
+      <Form::Input
+        @label={{t "page.bookmarks.webdav.username-label"}}
+        @value={{this.draft.username}}
+        @onChange={{fn this.updateField "username"}}
+      />
+
+      <Form::Input
+        @type="password"
+        @label={{t "page.bookmarks.webdav.password-label"}}
+        @value={{this.draft.password}}
+        @onChange={{fn this.updateField "password"}}
+      />
+
+      <Form::Input
+        @label={{t "page.bookmarks.webdav.remote-path-label"}}
+        @helper={{t "page.bookmarks.webdav.remote-path-helper"}}
+        @value={{this.draft.remotePath}}
+        @onChange={{fn this.updateField "remotePath"}}
+      />
+
+      <Form::Input
+        @type="password"
+        @label={{t "page.bookmarks.webdav.passphrase-label"}}
+        @helper={{t "page.bookmarks.webdav.passphrase-helper"}}
+        @value={{this.draft.passphrase}}
+        @onChange={{fn this.updateField "passphrase"}}
+      />
+
+      <Form::Field @label={{t "page.bookmarks.webdav.auto-sync-label"}}>
+        <select local-class="select" {{on "change" this.changeAutoSync}}>
+          {{#each this.autoSyncOptions as |autoSyncOption|}}
+            <option value={{autoSyncOption.value}} selected={{eq autoSyncOption.value this.draft.autoSyncMinutes}}>
+              {{autoSyncOption.label}}
+            </option>
+          {{/each}}
+        </select>
+      </Form::Field>
+
+      {{#if this.formError}}
+        <AlertMessage @message={{this.formError}} @type="alert" />
+      {{/if}}
+
+      {{#if this.testMessage}}
+        <AlertMessage @message={{this.testMessage}} @type={{if this.testSucceeded "success" "alert"}} />
+      {{/if}}
+
+      {{#if this.hasLocalBackup}}
+        <div local-class="backup">
+          <div local-class="backup-note">
+            {{t "page.bookmarks.webdav.backup-available"}}
+          </div>
+          <Button
+            type="button"
+            @theme="blue"
+            @icon="file-export"
+            @label={{t "page.bookmarks.webdav.backup-download"}}
+            @onClick={{this.downloadBackup}}
+          />
+        </div>
+      {{/if}}
+
+      <div local-class="actions">
+        <Button
+          type="button"
+          @theme="blue"
+          @icon="link"
+          @label={{t "page.bookmarks.webdav.test-connection"}}
+          @onClick={{perform this.testConnectionTask}}
+        />
+        <Button
+          type="button"
+          @theme="gold"
+          @icon="save"
+          @label={{t "page.bookmarks.webdav.save"}}
+          @onClick={{perform this.saveSettingsTask}}
+        />
+        <Button
+          type="button"
+          @theme="blue"
+          @label={{t "page.bookmarks.webdav.cancel"}}
+          @onClick={{this.closeSettings}}
+        />
+      </div>
+    </div>
+  </Modal>
+{{/if}}

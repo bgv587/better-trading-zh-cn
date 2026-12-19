@@ -1,5 +1,7 @@
 <LoadingContainer
   {{on-window-focus (perform this.refetchFoldersTask)}}
+  {{did-insert (fn this.subscribeToBookmarksChange)}}
+  {{will-destroy (fn this.unsubscribeFromBookmarksChange)}}
   @task={{this.initialFetchFoldersTask}}
   @size="large"
 >
@@ -88,6 +90,7 @@
 </LoadingContainer>
 
 <Page::Bookmarks::Backup />
+<Page::Bookmarks::WebDav />
 
 {{#if this.stagedFolder}}
   <Page::Bookmarks::FolderEdition

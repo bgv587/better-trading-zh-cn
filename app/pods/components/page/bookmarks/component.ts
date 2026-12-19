@@ -94,6 +94,16 @@ export default class PageBookmarks extends Component {
     this.folders = yield this.bookmarks.fetchFolders();
   }
 
+  @action
+  subscribeToBookmarksChange() {
+    this.bookmarks.on('change', this, this.refreshFoldersFromChange);
+  }
+
+  @action
+  unsubscribeFromBookmarksChange() {
+    this.bookmarks.off('change', this, this.refreshFoldersFromChange);
+  }
+
   @dropTask
   *deleteFolderTask(deletingFolder: BookmarksFolderStruct) {
     try {
@@ -197,5 +207,14 @@ export default class PageBookmarks extends Component {
   @action
   cancelImportFolder() {
     this.isImportingFolder = false;
+  }
+
+  private refreshFoldersFromChange() {
+    this.bookmarks
+      .fetchFolders()
+      .then((folders) => {
+        this.folders = folders;
+      })
+      .catch(() => undefined);
   }
 }

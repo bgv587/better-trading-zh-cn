@@ -6,6 +6,7 @@ import {inject as service} from '@ember/service';
 import ItemResults from 'better-trading/services/item-results';
 import IntlService from 'ember-intl/services/intl';
 import Bookmarks from 'better-trading/services/bookmarks';
+import BookmarksWebdav from 'better-trading/services/bookmarks/webdav';
 import Storage from 'better-trading/services/storage';
 import TradeLocation from 'better-trading/services/trade-location';
 import PageTitle from 'better-trading/services/page-title';
@@ -17,18 +18,22 @@ import {scheduleModFilteringInjection} from 'better-trading/utilities/inject-mod
 const DEFAULT_LOCALE = 'en';
 const CHINESE_LOCALE = 'zh-cn';
 
-function detectLocale(): string {
-  const languages =
-    typeof navigator !== 'undefined' && navigator.languages && navigator.languages.length
-      ? navigator.languages
-      : [typeof navigator !== 'undefined' ? navigator.language : ''];
+const detectLocale = (): string => {
+  let languages: readonly string[] = [];
+  if (typeof navigator !== 'undefined') {
+    languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+  }
 
-  return languages.some((language) => /^zh\b/i.test(language || '')) ? CHINESE_LOCALE : DEFAULT_LOCALE;
-}
+  const hasChinese = languages.some((language) => /^zh\b/i.test(language || ''));
+  return hasChinese ? CHINESE_LOCALE : DEFAULT_LOCALE;
+};
 
 export default class ApplicationRoute extends Route {
   @service('bookmarks')
   bookmarks: Bookmarks;
+
+  @service('bookmarks/webdav')
+  bookmarksWebdav: BookmarksWebdav;
 
   @service('intl')
   intl: IntlService;
@@ -50,6 +55,7 @@ export default class ApplicationRoute extends Route {
     await this.itemResults.initialize();
     this.tradeLocation.initialize();
     await this.storage.initialize();
+    await this.bookmarksWebdav.initialize();
     await this.pageTitle.initialize();
     scheduleModFilteringInjection();
   }

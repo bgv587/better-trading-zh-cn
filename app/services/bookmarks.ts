@@ -9,6 +9,7 @@ import BookmarksExport from 'better-trading/services/bookmarks/export';
 import BookmarksBackup from 'better-trading/services/bookmarks/backup';
 import {
   BookmarksFolderStruct,
+  BookmarksFolderWithTrades,
   BookmarksTradeLocation,
   BookmarksTradeStruct,
   PartialBookmarksTradeLocation,
@@ -34,6 +35,15 @@ export default class Bookmarks extends Service.extend(Evented) {
 
   async fetchTradesByFolderId(folderId: string) {
     return this.bookmarksStorage.fetchTradesByFolderId(folderId);
+  }
+
+  async fetchAllFoldersWithTrades(): Promise<BookmarksFolderWithTrades[]> {
+    return this.bookmarksStorage.fetchAllFoldersWithTrades();
+  }
+
+  async replaceAllFoldersWithTrades(foldersWithTrades: BookmarksFolderWithTrades[]) {
+    await this.bookmarksStorage.replaceAllFoldersWithTrades(foldersWithTrades);
+    this.trigger('change');
   }
 
   async fetchTradeByLocation(location: PartialBookmarksTradeLocation): Promise<BookmarksTradeStruct | null> {

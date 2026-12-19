@@ -2,7 +2,7 @@
 import Service, {inject as service} from '@ember/service';
 
 // Types
-import {BookmarksFolderStruct, BookmarksTradeStruct} from 'better-trading/types/bookmarks';
+import {BookmarksFolderStruct, BookmarksFolderWithTrades, BookmarksTradeStruct} from 'better-trading/types/bookmarks';
 import Storage from 'better-trading/services/storage';
 
 // Utilities
@@ -37,6 +37,52 @@ export default class BookmarksStorage extends Service {
     if (!trades) return [];
 
     return trades.map((t) => this.migrateOldTrade(t));
+  }
+
+  async fetchAllFoldersWithTrades(): Promise<BookmarksFolderWithTrades[]> {
+    const folders = await this.fetchFolders();
+
+    return Promise.all(
+      folders.map(async (folder) => ({
+        ...folder,
+        trades: folder.id ? await this.fetchTradesByFolderId(folder.id) : [],
+      }))
+    );
+  }
+
+  async replaceAllFoldersWithTrades(foldersWithTrades: BookmarksFolderWithTrades[]): Promise<void> {
+    const existingFolders = await this.fetchFolders();
+    await Promise.all(
+      existingFolders.map(async (folder) => {
+        if (!folder.id) return;
+        await this.storage.deleteValue(`${TRADES_PREFIX_KEY}--${folder.id}`);
+      })
+    );
+
+    const normalizedFolders = foldersWithTrades.map((folder) => ({
+      id: folder.id || uniqueId(),
+      title: folder.title,
+      version: folder.version,
+      icon: folder.icon,
+      archivedAt: folder.archivedAt,
+      trades: folder.trades.map((trade) => ({...trade, id: trade.id || uniqueId()})),
+    }));
+
+    await this.persistFolders(
+      normalizedFolders.map((folder) => ({
+        id: folder.id,
+        title: folder.title,
+        version: folder.version,
+        icon: folder.icon,
+        archivedAt: folder.archivedAt,
+      }))
+    );
+
+    await Promise.all(
+      normalizedFolders.map(async (folder) => {
+        await this.persistTrades(folder.trades, folder.id);
+      })
+    );
   }
 
   async persistFolder(folderToPersist: BookmarksFolderStruct, options?: PersistFolderOptions) {

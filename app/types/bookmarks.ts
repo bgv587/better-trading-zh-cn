@@ -27,6 +27,18 @@ export interface BookmarksFolderStruct {
   archivedAt: string | null;
 }
 
+export interface BookmarksFolderWithTrades extends BookmarksFolderStruct {
+  trades: BookmarksTradeStruct[];
+}
+
+export interface BookmarksSyncSnapshot {
+  format: 'better-trading-bookmarks';
+  version: 1;
+  updatedAt: string;
+  deviceId: string;
+  folders: BookmarksFolderWithTrades[];
+}
+
 export type BookmarksFolderIcon =
   | BookmarksFolderPoE1AscendancyIcon
   | BookmarksFolderPoE1ItemIcon

@@ -69,3 +69,52 @@ page:
       preview: '{name} {tradesCount, plural, =0 {} =1 {(1 个书签)} other {(# 个书签)}}'
       invalid-code: 输入的代码似乎无效，请尝试其他代码。
       save: 保存
+    webdav:
+      title: WebDAV 同步
+      settings: 设置
+      sync-now: 立即同步
+      syncing: 同步中...
+      not-configured: 尚未配置
+      disabled: 已关闭
+      status-error: 上次同步失败
+      status-synced: '上次同步：{time}'
+      status-never: 尚未同步
+      modal-title: WebDAV 同步设置
+      enabled-label: 启用 WebDAV 同步
+      url-label: WebDAV 地址
+      url-helper: 'WebDAV 文件夹地址，例如 https://dav.jianguoyun.com/dav/'
+      username-label: 用户名
+      password-label: 密码
+      remote-path-label: 远程路径
+      remote-path-helper: '相对于地址的目录和文件名，默认：better-trading/bookmarks.better-trading-backup'
+      passphrase-label: 加密口令
+      passphrase-helper: '远程文件会使用该口令加密，所有设备填写相同口令。口令丢失后数据恢复不了。'
+      auto-sync-label: 自动同步
+      auto-sync-off: 关闭（仅手动）
+      auto-sync-3: 每 3 分钟
+      auto-sync-15: 每 15 分钟
+      auto-sync-30: 每 30 分钟
+      auto-sync-60: 每 60 分钟
+      validation-url: 请填写有效的 http(s) WebDAV 地址。
+      validation-passphrase: 请填写加密口令。
+      connection-ok: 连接成功，远端还没有同步文件。
+      connection-ok-existing: 连接成功，已找到远端同步文件。
+      backup-available: 覆盖本地书签前已保留一份本地备份。
+      backup-download: 下载本地备份
+      test-connection: 测试连接
+      save: 保存
+      cancel: 取消
+      save-success: WebDAV 同步设置已保存。
+      sync-success-uploaded: 书签已上传到 WebDAV。
+      sync-success-downloaded: 已从 WebDAV 下载书签。
+      sync-success-up-to-date: 书签已是最新。
+      sync-error-disabled: WebDAV 同步已关闭。
+      sync-error-config: 请先填写完整的 WebDAV 设置。
+      sync-error-busy: 已有同步任务在运行。
+      sync-error-auth: WebDAV 用户名或密码验证失败。
+      sync-error-network: 连接 WebDAV 服务器失败。
+      sync-error-http: 'WebDAV 服务器返回 HTTP {status}。'
+      sync-error-decrypt: 加密口令不正确或远端文件已损坏。
+      sync-error-format: 远端文件不是 Better Trading 的备份。
+      sync-error-folder: WebDAV 目录创建失败或目录不存在。
+      sync-error-unknown: WebDAV 同步失败。

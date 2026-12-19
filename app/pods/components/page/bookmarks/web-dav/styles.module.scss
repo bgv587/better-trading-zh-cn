@@ -1,0 +1,70 @@
+.webdav {
+  display: flex;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid rgba($white, 0.25);
+  margin-top: 10px;
+}
+
+.info {
+  flex: 1;
+  min-width: 0;
+  margin-right: 5px;
+}
+
+.title {
+  font-family: $primary-font;
+  font-size: 15px;
+  color: $white;
+}
+
+.status {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba($beige, 0.8);
+  word-break: break-word;
+}
+
+.action {
+  flex-shrink: 0;
+  margin-left: 5px;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 65vh;
+  overflow-y: auto;
+  text-align: left;
+}
+
+.select {
+  width: 100%;
+  max-width: 400px;
+  height: 30px;
+  padding: 0 6px;
+  border: 0;
+  background-color: #1e2124;
+  outline: none;
+  color: $white;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.backup {
+  padding-top: 10px;
+  border-top: 1px solid rgba($white, 0.2);
+}
+
+.backup-note {
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: $beige;
+}
