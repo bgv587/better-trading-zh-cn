@@ -159,6 +159,18 @@ export default class BookmarksWebDav extends Service {
   async initialize(): Promise<void> {
     this.config = this.normalizeConfig(await this.storage.getValue<Partial<WebDavConfig>>(CONFIG_STORAGE_KEY));
     this.state = this.normalizeState(await this.storage.getValue<Partial<WebDavSyncState>>(STATE_STORAGE_KEY));
+
+    // Older saves could be complete but left disabled before the first sync.
+    if (
+      !this.config.enabled &&
+      this.validateConfig(this.config) === null &&
+      this.state.lastSyncedAt === null &&
+      this.state.lastSyncResult === null
+    ) {
+      this.config = {...this.config, enabled: true};
+      await this.storage.setValue(CONFIG_STORAGE_KEY, this.config);
+    }
+
     await this.persistState();
 
     this.bookmarks.on('change', this, this.handleBookmarksChange);

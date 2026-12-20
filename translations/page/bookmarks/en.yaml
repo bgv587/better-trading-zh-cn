@@ -75,7 +75,7 @@ page:
       sync-now: Sync now
       syncing: Syncing...
       not-configured: Not configured
-      disabled: Off
+      disabled: Off (enable in settings)
       status-error: Last sync failed
       status-synced: 'Last sync: {time}'
       status-never: Never synced

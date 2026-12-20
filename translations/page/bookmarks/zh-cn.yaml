@@ -75,7 +75,7 @@ page:
       sync-now: 立即同步
       syncing: 同步中...
       not-configured: 尚未配置
-      disabled: 已关闭
+      disabled: 已关闭（请在设置中启用）
       status-error: 上次同步失败
       status-synced: '上次同步：{time}'
       status-never: 尚未同步

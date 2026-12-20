@@ -44,6 +44,9 @@ export default class WebDav extends Component {
   @tracked
   testSucceeded = false;
 
+  @tracked
+  enabledTouched = false;
+
   get autoSyncOptions() {
     return AUTO_SYNC_OPTIONS.map((value) => ({
       value,
@@ -107,7 +110,11 @@ export default class WebDav extends Component {
 
   @dropTask
   *saveSettingsTask() {
-    const config = {...this.draft, autoSyncMinutes: Number(this.draft.autoSyncMinutes) || 0};
+    let config = {...this.draft, autoSyncMinutes: Number(this.draft.autoSyncMinutes) || 0};
+
+    if (!this.enabledTouched && !config.enabled && this.webdav.state.lastSyncedAt === null) {
+      config = {...config, enabled: true};
+    }
 
     if (config.enabled) {
       const validation = this.webdav.validateConfig(config);
@@ -125,7 +132,13 @@ export default class WebDav extends Component {
 
   @action
   openSettings() {
-    this.draft = {...this.webdav.config};
+    const draft = {...this.webdav.config};
+    if (!draft.enabled && this.webdav.state.lastSyncedAt === null) {
+      draft.enabled = true;
+    }
+
+    this.draft = draft;
+    this.enabledTouched = false;
     this.formError = null;
     this.testMessage = null;
     this.isSettingsOpen = true;
@@ -138,6 +151,8 @@ export default class WebDav extends Component {
 
   @action
   updateField(field: keyof WebDavConfig, value: string | boolean | number) {
+    if (field === 'enabled') this.enabledTouched = true;
+
     this.draft = {...this.draft, [field]: value} as WebDavConfig;
   }
 
