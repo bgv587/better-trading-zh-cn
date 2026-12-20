@@ -1,9 +1,8 @@
 .webdav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  padding-top: 10px;
-  border-top: 1px solid rgba($white, 0.25);
-  margin-top: 10px;
+  gap: 8px;
 }
 
 .info {
@@ -19,16 +18,14 @@
 }
 
 .status {
-  margin-top: 3px;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.35;
-  color: rgba($beige, 0.8);
+  color: rgba($beige, 0.85);
   word-break: break-word;
 }
 
 .action {
   flex-shrink: 0;
-  margin-left: 5px;
 }
 
 .settings {

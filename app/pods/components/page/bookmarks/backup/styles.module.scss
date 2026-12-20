@@ -1,18 +1,6 @@
 .backup {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  padding-top: 10px;
-  border-top: 1px solid rgba($white, 0.25);
-  margin-top: 10px;
-}
-
-.title {
-  margin: 0 auto 0 0;
-  font-family: $primary-font;
-  font-size: 15px;
-  color: $white;
-}
-
-.action {
-  margin: 0 0 0 5px;
+  gap: 8px;
 }

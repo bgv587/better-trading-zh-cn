@@ -1,10 +1,5 @@
 <div local-class="backup">
-  <div local-class="title">
-    {{t "page.bookmarks.backup.title"}}
-  </div>
-
   <Button
-    local-class="action"
     @onClick={{perform this.generateBackupTask}}
     @theme="blue"
     @icon="file-export"
@@ -12,7 +7,6 @@
   />
 
   <Button
-    local-class="action"
     @onFileChange={{fn this.backupFileChange}}
     @theme="blue"
     @fileAccept="text/plain"

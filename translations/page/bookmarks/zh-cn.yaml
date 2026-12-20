@@ -22,12 +22,12 @@ page:
       restore-folder: 恢复
       export-folder: 导出/分享
       open-live-trade: 实时搜索
-      create-trade: 保存当前交易
+      create-trade: 保存当前查找
       copy-trade-to-clipboard: 复制链接到剪贴板
       copy-trade-to-clipboard-success-flash: '“{title}”的交易链接已复制到剪贴板。'
       edit-trade: 编辑
       delete-trade: 删除
-      update-trade-location: 保存当前交易
+      update-trade-location: 保存当前查找
       complete-trade: 标记为完成
       uncomplete-trade: 取消完成标记
       delete-trade-success-flash: '交易“{title}”已删除。'

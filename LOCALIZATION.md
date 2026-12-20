@@ -19,7 +19,7 @@
 
 ## 书签 WebDAV 同步
 
-在书签页底部新增了 WebDAV 同步（参考 magpie 的同步方式）：
+在「关于」页（右上角信息图标）新增了 WebDAV 同步和备份工具（参考 magpie 的同步方式）：
 
 - WebDAV 地址、用户名、密码、远程路径（默认 `better-trading/bookmarks.better-trading-backup`）、加密口令
 - 远端备份使用 PBKDF2-SHA256 + AES-GCM 加密封装，服务器只保存密文
