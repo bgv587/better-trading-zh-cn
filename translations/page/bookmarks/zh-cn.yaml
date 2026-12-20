@@ -66,6 +66,7 @@ page:
       modal-title: 导入书签文件夹
       import-code:
         label: 导入代码
+        helper: '从书签文件夹菜单「导出/分享 -> 导出代码」复制得到；这是分享代码，不是 WebDAV 地址。'
       preview: '{name} {tradesCount, plural, =0 {} =1 {(1 个书签)} other {(# 个书签)}}'
       invalid-code: 输入的代码似乎无效，请尝试其他代码。
       save: 保存

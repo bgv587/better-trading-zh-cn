@@ -15,18 +15,7 @@ import PageTitle from 'better-trading/services/page-title';
 import {scheduleModFilteringInjection} from 'better-trading/utilities/inject-mod-filtering';
 
 // Constants
-const DEFAULT_LOCALE = 'en';
-const CHINESE_LOCALE = 'zh-cn';
-
-const detectLocale = (): string => {
-  let languages: readonly string[] = [];
-  if (typeof navigator !== 'undefined') {
-    languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
-  }
-
-  const hasChinese = languages.some((language) => /^zh\b/i.test(language || ''));
-  return hasChinese ? CHINESE_LOCALE : DEFAULT_LOCALE;
-};
+const DEFAULT_LOCALE = 'zh-cn';
 
 export default class ApplicationRoute extends Route {
   @service('bookmarks')
@@ -51,7 +40,7 @@ export default class ApplicationRoute extends Route {
   pageTitle: PageTitle;
 
   async beforeModel() {
-    this.intl.setLocale(detectLocale());
+    this.intl.setLocale(DEFAULT_LOCALE);
     await this.itemResults.initialize();
     this.tradeLocation.initialize();
     await this.storage.initialize();

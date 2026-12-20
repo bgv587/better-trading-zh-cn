@@ -66,6 +66,7 @@ page:
       modal-title: Import bookmark folder
       import-code:
         label: Import code
+        helper: 'Copy it from a bookmark folder menu: Export/Share -> Export code. This is a share code, not the WebDAV address.'
       preview: '{name} {tradesCount, plural, =0 {} =1 {(1 bookmark)} other {(# bookmarks)}}'
       invalid-code: The entered code seems invalid, try another one.
       save: Save
