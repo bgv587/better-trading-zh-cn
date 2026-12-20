@@ -102,7 +102,7 @@ page:
       backup-available: A local backup was kept before overwriting local bookmarks.
       backup-download: Download local backup
       test-connection: Test connection
-      save: Save
+      save: Save settings
       cancel: Cancel
       save-success: WebDAV sync settings saved.
       sync-success-uploaded: Bookmarks uploaded to WebDAV.

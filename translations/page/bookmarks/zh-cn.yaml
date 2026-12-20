@@ -102,7 +102,7 @@ page:
       backup-available: 覆盖本地书签前已保留一份本地备份。
       backup-download: 下载本地备份
       test-connection: 测试连接
-      save: 保存
+      save: 保存设置
       cancel: 取消
       save-success: WebDAV 同步设置已保存。
       sync-success-uploaded: 书签已上传到 WebDAV。
